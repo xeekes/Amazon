@@ -1,0 +1,110 @@
+@use "../../styles/variables" as *;
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  font-weight: 400;
+  border-radius: 4px;
+  padding: 0.5rem 2rem;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  color: $text-dark;
+  span{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+  &.withIcon {
+    gap: 0.5rem;
+  }
+
+  &.onlyIcon {
+    padding: 0.75rem;
+    width: 3rem;
+    height: 3rem;
+  }
+}
+
+/* Primary */
+.primary {
+  background-color: $primary;
+  border: 2.5px solid $primary;
+  svg {
+    path {
+      fill: none;
+      stroke: $text-dark;
+    }
+  }
+  &:hover {
+    background-color: $accent-green;
+  }
+  &:active {
+    background-color: $accent-green-dark;
+    border-color: $accent-green-dark;
+  }
+  &.disabled {
+    opacity: 0.5;
+  }
+}
+
+/* Secondary */
+.secondary {
+  border: 2.5px solid $secondary;
+  svg {
+    path {
+      fill: none;
+      stroke: $secondary;
+    }
+  }
+  &:hover {
+    box-shadow: 0px 1px 7px -5px rgba(32, 80, 173, 0.45);
+  }
+  &:active {
+    background-color: $text-soft;
+  }
+  &.disabled {
+    opacity: 0.5;
+  }
+}
+
+/* Tertiary */
+.tertiary {
+  svg {
+    path {
+      fill: none;
+      stroke: $secondary;
+    }
+  }
+  &:hover {
+    background-color: $text-subtle;
+  }
+  &:active {
+    background-color: $text-soft;
+  }
+  &.disabled {
+    opacity: 0.5;
+  }
+}
+
+/* Destructive */
+.destructive {
+  border: 2px solid $text-error;
+  background: none;
+  svg {
+    path {
+      fill: none;
+      stroke: $text-error;
+    }
+  }
+  &:hover {
+    box-shadow: 0px 1px 7px -5px rgba(32, 80, 173, 0.45);
+  }
+  &:active {
+    background-color: $text-lightpink;
+  }
+  &.disabled {
+    opacity: 0.5;
+  }
+}

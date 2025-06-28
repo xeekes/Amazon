@@ -1,0 +1,90 @@
+@import url("https://fonts.googleapis.com/css2?family=Lobster&family=Mulish:ital,wght@0,200..1000;1,200..1000&display=swap");
+
+* {
+  font-family: "Mulish", sans-serif;
+}
+
+// === Font weights ===
+$fw-regular: 400;
+$fw-medium: 500;
+$fw-semibold: 600;
+$fw-bold: 700;
+
+// === Mixins for Headings ===
+@mixin h1 {
+  font-size: 2.5rem; // 40px
+  font-weight: $fw-semibold;
+  line-height: 3rem; // 48px
+  letter-spacing: -0.02rem; // -2%
+
+  @media (max-width: 768px) {
+    font-size: 2.25rem; // 36px
+    line-height: 2.75rem; // 44px
+  }
+}
+
+@mixin h2 {
+  font-size: 2rem; // 32px
+  font-weight: $fw-semibold;
+  line-height: 2.25rem; // 36px
+  letter-spacing: -0.015rem; // -1.5%
+
+  @media (max-width: 768px) {
+    font-size: 1.75rem; // 28px
+    line-height: 2rem; // 32px
+  }
+}
+
+@mixin h3 {
+  font-size: 1.5rem; // 24px
+  font-weight: $fw-medium;
+  line-height: 1.75rem; // 28px
+  letter-spacing: -0.015rem; // -1.5%
+
+  @media (max-width: 768px) {
+    font-size: 1.25rem; // 20px
+    line-height: 1.5rem; // 24px
+  }
+}
+
+// === Mixins for Text ===
+@mixin text-bold {
+  font-size: 1.125rem; // 18px
+  font-weight: $fw-bold;
+  line-height: 1.75rem; // 28px
+  letter-spacing: 0.02rem; // 2%
+
+  @media (max-width: 768px) {
+    font-size: 1rem; // 16px
+    line-height: 1.25rem; // 20px
+  }
+}
+
+@mixin text-regular {
+  font-size: 1rem; // 16px
+  font-weight: $fw-regular;
+  line-height: 1.5rem; // 24px
+  letter-spacing: 0.02rem; // 2%
+
+  @media (max-width: 768px) {
+    font-size: 0.875rem; // 14px
+    line-height: 1.25rem; // 20px
+  }
+}
+
+// === Usage ===
+p {
+  @include text-regular;
+}
+
+h1 {
+  @include h1;
+}
+
+h2 {
+  @include h2;
+}
+
+h3 {
+  @include h3;
+}

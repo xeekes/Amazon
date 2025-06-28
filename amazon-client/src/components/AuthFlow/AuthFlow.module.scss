@@ -1,0 +1,70 @@
+@import "../../styles/variables.scss";
+@import "../../styles/typography.scss";
+.overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.auth_modal {
+  background: $text-extra-light;
+  padding: 1.5rem;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 1280px;
+  display: flex;
+  position: relative;
+  &_content {
+    padding: 3.5rem 7.5rem;
+    width: 100%;
+    h1,
+    h3 {
+      width: 100%;
+      text-align: center;
+    }
+
+    h3 {
+      margin: 0.375rem 0 6.25rem 0;
+    }
+
+    .form_fields {
+      &_additional {
+        display: flex;
+        justify-content: space-between;
+        margin: 0.5rem 0 0 0;
+        div {
+          display: flex;
+          gap: 0.25rem;
+        }
+      }
+    }
+    button {
+      margin: 6.25rem 0 1rem 0;
+      width: 100%;
+    }
+    p {
+      display: flex;
+      gap: 0.375rem;
+      span {
+        color: $secondary;
+      }
+    }
+  }
+  img {
+    max-width: 530px;
+  }
+}
+
+.close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: none;
+  font-size: 1.5rem;
+  border: none;
+  cursor: pointer;
+}

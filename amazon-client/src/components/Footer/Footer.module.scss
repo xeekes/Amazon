@@ -1,0 +1,56 @@
+@import "../../styles/variables.scss";
+
+.footer {
+  color: $text-light;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  &_mainrow {
+    padding: 2rem 0;
+    background: $secondary;
+    .mainrow_content {
+      max-width: 768px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      p:first-child {
+        margin-bottom: 0.5rem;
+        font-size: 1.25rem;
+      }
+      @media (max-width: 768px) {
+        flex-direction: column;
+        gap: 2rem;
+      }
+      .footer_column {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        .social_media {
+          display: flex;
+          gap: 0.5rem;
+          svg {
+            color: $text-light;
+            width: 2rem;
+            height: 2rem;
+          }
+        }
+      }
+    }
+  }
+  &_bottomrow {
+    padding: 1.5rem 0;
+    background: $text-dark;
+    &_content {
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 2.625rem;
+      .logo {
+        color: $text-light;
+        width: 5.125rem;
+        height: 1.25rem;
+      }
+    }
+  }
+}

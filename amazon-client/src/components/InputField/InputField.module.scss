@@ -1,0 +1,36 @@
+.input_group {
+  position: relative;
+  margin-top: 1.5rem;
+
+  label {
+    position: absolute;
+    top: -0.65rem;
+    left: 1rem;
+    background-color: #f9fbfd; // фон совпадает с фоном формы
+    padding: 0 0.5rem;
+    font-size: 0.875rem;
+    color: #1a2b4d;
+    font-weight: 500;
+  }
+
+  input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid #99b0d3;
+    border-radius: 6px;
+    font-size: 1rem;
+    color: #1a1a1a;
+    background-color: #f9fbfd;
+
+    &::placeholder {
+      color: #a1accb;
+      font-weight: 400;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: #3b61d1;
+      box-shadow: 0 0 0 1px #3b61d1;
+    }
+  }
+}
