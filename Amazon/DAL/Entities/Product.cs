@@ -27,5 +27,11 @@ namespace Amazon.DAL.Entities
         public bool IsTrending { get; set; }
 
         public ICollection<Review> Reviews { get; set; }
+
+        public string Code { get; set; } = string.Empty;
+        public int Amount { get; set; }
+        public ICollection<ProductFeature> Features { get; set; } = new List<ProductFeature>();
+        public ICollection<ProductDetail> Details { get; set; } = new List<ProductDetail>();
+        public ICollection<ProductTag> Tags { get; set; } = new List<ProductTag>();
     }
 }

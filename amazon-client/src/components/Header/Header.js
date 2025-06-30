@@ -2,7 +2,7 @@ import { React, useState } from "react";
 import { Link } from "react-router-dom";
 import styles from "./Header.module.scss";
 import { useAuth } from "../../context/AuthContext";
-
+import CartModal from "../CartModal/CartModal";
 import Button from "../Button/Button";
 import Cart from "../../iconComponents/CartEmpty";
 import User from "../../iconComponents/User";
@@ -17,9 +17,9 @@ export default function Header() {
   const { user } = useAuth();
   const [burgerOpen, setBurgerOpen] = useState(false);
   const [authOpen, setAuthOpen] = useState(false);
+  const [cartOpen, setCartOpen] = useState(false);
   const toggleMenu = () => setBurgerOpen(!burgerOpen);
   const navigate = useNavigate();
-
   const handleUserClick = () => {
     if (user) {
       navigate("/profile");
@@ -62,13 +62,13 @@ export default function Header() {
             <button onClick={handleUserClick} className={styles.profile}>
               <User />
             </button>
-            <Link to="/cart" className={styles.cart}>
+            <Link to="#" className={styles.cart} onClick={() => setCartOpen(true)}>
               <Cart />
             </Link>
           </div>
         </div>
       </header>
-
+      {cartOpen && <CartModal onClose={() => setCartOpen(false)} />}
       {authOpen && <AuthFlow onClose={() => setAuthOpen(false)} />}
     </>
   );

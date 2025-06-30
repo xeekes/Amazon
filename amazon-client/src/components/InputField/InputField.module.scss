@@ -4,15 +4,24 @@
 
   label {
     position: absolute;
-    top: -0.65rem;
-    left: 1rem;
-    background-color: #f9fbfd; // фон совпадает с фоном формы
+
+    background-color: #f2f4f8; // фон совпадает с фоном формы
     padding: 0 0.5rem;
     font-size: 0.875rem;
     color: #1a2b4d;
     font-weight: 500;
   }
-
+  .title{
+    top: -0.65rem;
+    left: 1rem;
+  }
+  .value_size {
+    bottom: -7px;
+    right: 2rem;
+    width: min-content;
+    text-wrap: nowrap;
+    height: min-content;
+  }
   input {
     width: 100%;
     padding: 0.75rem 1rem;
@@ -20,7 +29,7 @@
     border-radius: 6px;
     font-size: 1rem;
     color: #1a1a1a;
-    background-color: #f9fbfd;
+    background-color: #f2f4f8;
 
     &::placeholder {
       color: #a1accb;

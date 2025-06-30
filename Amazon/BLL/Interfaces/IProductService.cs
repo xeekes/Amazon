@@ -21,6 +21,8 @@ namespace Amazon.BLL.Interfaces
         Task<IEnumerable<ProductDTO>> GetTrendingAsync();
         Task<IEnumerable<ProductDTO>> GetFilteredProductsAsync(int? categoryId, bool? isTrending, bool? hasDiscount);
 
-
+        Task<IEnumerable<ProductFeatureDTO>> GetFeaturesAsync(int productId);
+        Task<IEnumerable<ProductDetailDTO>> GetDetailsAsync(int productId);
+        Task<IEnumerable<ProductTagDTO>> GetTagsAsync(int productId);
     }
 }

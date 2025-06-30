@@ -6,7 +6,7 @@ using System.Numerics;
 using System.Text;
 using System.Threading.Tasks;
 using Amazon.DAL.Entities;
-
+using Amazon.DAL.Configurations;
 namespace Amazon.DAL.Contexts
 {
     public class AmazonContext : DbContext
@@ -20,6 +20,9 @@ namespace Amazon.DAL.Contexts
         public DbSet<OrderItem> OrderItems { get; set; }
         public DbSet<Seller> Sellers { get; set; }
         public DbSet<Banner> Banners { get; set; }
+        public DbSet<ProductFeature> ProductFeatures { get; set; }
+        public DbSet<ProductDetail> ProductDetails { get; set; }
+        public DbSet<ProductTag> ProductTags { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -43,6 +46,8 @@ namespace Amazon.DAL.Contexts
                 .WithOne(c => c.Parent)
                 .HasForeignKey(c => c.ParentId)
                 .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.ApplyConfiguration(new ReviewConfiguration());
 
             base.OnModelCreating(modelBuilder);
 

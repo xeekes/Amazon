@@ -1,0 +1,93 @@
+@import "../../styles/variables.scss";
+@import "../../styles/typography.scss";
+.modal_overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.modal {
+  background: $text-light;
+  border-radius: 8px;
+  padding: 1.5rem;
+  width: 822px;
+  height: auto;
+  hr{
+    width: 100%;
+    border: 2.5px solid $text-soft;
+    margin: .875rem 0 1.5rem 0;
+  }
+  .stars {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    svg {
+        width: 5rem;
+        height: 5rem;
+    }
+  }
+  .photos{
+    margin-top: 1.5rem;
+    h4{
+        @include text-bold;
+    }
+    &_grid{
+        display: flex;
+        gap: .75rem;
+        margin-top: 1.125rem;
+        .item{
+            width: 7.125rem;
+            position: relative;
+            height: 7.125rem;
+            display: grid;
+            place-items: center;
+            background: $text-soft;
+            border-radius: 4px;
+            &:first-child{
+                cursor: pointer;
+                *{
+                    cursor: pointer;
+                }
+            }
+            input{
+                width: 100%;
+                height: 100%;
+                opacity: 0;
+            }
+            svg{
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                width: 4rem;
+                height: 4rem;
+            }
+            img{
+                width: 100%;
+                height: 100%;
+
+            }
+        }
+    }
+  }
+  .buttons {
+  display: flex;
+  justify-content: end;
+  gap: 1.125rem;
+  margin-top: 2.5rem;
+}
+
+
+}   
+
+
+
+
+

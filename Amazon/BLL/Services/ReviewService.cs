@@ -3,6 +3,8 @@ using Amazon.BLL.Infrastructure;
 using Amazon.BLL.Interfaces;
 using Amazon.DAL.Entities;
 using Amazon.DAL.Interfaces;
+using Microsoft.EntityFrameworkCore;
+
 using AutoMapper;
 public class ReviewService : IReviewService
 {
@@ -17,9 +19,15 @@ public class ReviewService : IReviewService
 
     public async Task<IEnumerable<ReviewDTO>> GetByProductIdAsync(int productId)
     {
-        var reviews = await _unitOfWork.Reviews.FindAsync(r => r.ProductId == productId);
+        var reviews = await _unitOfWork.Reviews.GetAllAsync(
+            predicate: r => r.ProductId == productId,
+            include: q => q.Include(r => r.User)
+        );
+
         return _mapper.Map<IEnumerable<ReviewDTO>>(reviews);
     }
+
+
     public async Task<ReviewDTO> GetByIdAsync(int id)
     {
         var review = await _unitOfWork.Reviews.GetByIdAsync(id);
@@ -33,6 +41,20 @@ public class ReviewService : IReviewService
     {
         var review = _mapper.Map<Review>(reviewDto);
         await _unitOfWork.Reviews.AddAsync(review);
+        await _unitOfWork.Save();
+
+        await UpdateProductRating(reviewDto.ProductId);
+    }
+
+    public async Task UpdateProductRating(int productId)
+    {
+        var product = await _unitOfWork.Products.GetByIdAsync(productId);
+        if (product == null) return;
+
+        var reviews = await _unitOfWork.Reviews.GetAllAsync(r => r.ProductId == productId);
+        product.Rating = (decimal)reviews.Average(r => Convert.ToDouble(r.Rating));
+
+
         await _unitOfWork.Save();
     }
 

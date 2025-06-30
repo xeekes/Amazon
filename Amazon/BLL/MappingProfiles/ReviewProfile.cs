@@ -1,5 +1,4 @@
-﻿// Amazon.BLL.MappingProfiles.MappingProfile.cs
-using AutoMapper;
+﻿using AutoMapper;
 using Amazon.BLL.DTO;
 using Amazon.DAL.Entities;
 
@@ -9,12 +8,16 @@ namespace Amazon.BLL.MappingProfiles
     {
         public ReviewProfile()
         {
-            // Прочие маппинги...
-
             CreateMap<Review, ReviewDTO>()
-                .ForMember(dest => dest.UserName, opt => opt.MapFrom(src => src.User.Name)); // если Review → User навигационное свойство
+    .ForMember(dest => dest.UserName, opt => opt.MapFrom(src => src.User.Name))
+    .ForMember(dest => dest.Title, opt => opt.MapFrom(src => src.Title));
 
-            CreateMap<ReviewDTO, Review>();
+            // ⬇️ ЭТО добавь:
+            CreateMap<ReviewDTO, Review>()
+                .ForMember(dest => dest.Title, opt => opt.MapFrom(src => src.Title))
+                .ForMember(dest => dest.Images, opt => opt.MapFrom(src => src.Images));
+
+
         }
     }
 }

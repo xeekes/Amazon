@@ -1,0 +1,135 @@
+@import "../../styles/typography.scss";
+@import "../../styles/variables.scss";
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem; // отступы сверху и снизу
+  box-sizing: border-box;
+
+  .modal {
+    background: $text-extra-light;
+    width: 100%;
+    max-width: 1350px;
+    max-height: 100%;
+    scrollbar-width: 0;
+    overflow-y: auto; // скролл, если переполнение
+    padding: 1.5rem;
+    border-radius: 8px;
+    position: relative;
+    &::-webkit-scrollbar{
+        width: 0px;
+        background: transparent;
+    }
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+      .top_row{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        svg{
+            width: 2rem;
+            height: 2rem;
+        }
+        div{
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+      
+        }
+        .closeBtn {
+          font-size: 1.2rem;
+          cursor: pointer;
+          border: none;
+          background: none;
+          svg{
+              transform: rotate(45deg);
+
+          }
+        }
+        }
+      .cartList{
+        width: 100%;
+        border-top: 1.5px #C0C0C0 solid;
+        .cartItem{
+            width: 100%;
+            display: flex;
+            padding: 1.5rem;
+            gap: 1.5rem;
+            img{
+                max-width: 170px;
+                max-height: 170px;
+                border-radius: 4px;
+            }
+            .details{
+                display: flex;
+                flex-direction: column;
+                gap: 3rem;
+                width: 100%;
+                .top{
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: start;
+                    svg{
+                        width: 1.5rem;
+                        height: 1.5rem;
+                    }
+                }
+                .bottom{
+                    display: flex;
+                    flex-direction: column;
+                    gap: .5rem;
+                    align-items: end;
+                    .quantityControl{
+                        padding: .375rem;
+                        display: flex;
+                        gap: 1rem;
+                        svg{
+                            width: 1.5rem;
+                            height: 1.5rem;
+                        }
+                    }
+                    .price{
+                        display: flex;
+                        align-items: center;
+                        gap: .5rem;
+                        .compound_price{
+                            display: flex;
+                            gap: .25rem;
+                            align-items: end;
+                            line-height: 1;
+                        }
+                    }
+                }
+            }
+
+        }
+      }
+      .total{
+        display: flex;
+        width: 100%;
+        justify-content: space-between;
+        padding: 1.5rem 0;
+        align-items: center;
+        border: $text-soft solid;
+        border-width: 1.5px 0 1.5px 0;
+        .checkout{
+            display: flex;
+            align-items: center;
+            gap: 1.875rem;
+        }
+      }
+    }
+}
+
+
+

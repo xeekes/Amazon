@@ -20,6 +20,9 @@ namespace Amazon.DAL.Repositories
         private Repository<AttributeDefinition> attributeDefinitionsRepository;
         private Repository<ProductAttribute> productAttributesRepository;
         private Repository<Banner> bannersRepository;
+        private Repository<ProductFeature> productFeaturesRepository;
+        private Repository<ProductDetail> productDetailsRepository;
+        private Repository<ProductTag> productTagsRepository;
         public UnitOfWork(AmazonContext context)
         {
             db = context;
@@ -55,7 +58,12 @@ namespace Amazon.DAL.Repositories
 
         public IRepository<Banner> Banners =>
             bannersRepository ??= new Repository<Banner>(db);
-
+        public IRepository<ProductFeature> ProductFeatures =>
+            productFeaturesRepository ??= new Repository<ProductFeature>(db);
+        public IRepository<ProductDetail> ProductDetails =>
+            productDetailsRepository ??= new Repository<ProductDetail>(db);
+        public IRepository<ProductTag> ProductTags =>
+            productTagsRepository ??= new Repository<ProductTag>(db);
         public async Task Save()
         {
             await db.SaveChangesAsync();

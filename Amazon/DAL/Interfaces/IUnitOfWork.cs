@@ -15,6 +15,10 @@ namespace Amazon.DAL.Interfaces
         IRepository<Review> Reviews { get; }
         IRepository<Banner> Banners { get; }
 
+        IRepository<ProductFeature> ProductFeatures { get; }
+        IRepository<ProductDetail> ProductDetails { get; }
+        IRepository<ProductTag> ProductTags { get; }
+
         IRepository<AttributeDefinition> AttributeDefinitions { get; }
         IRepository<ProductAttribute> ProductAttributes { get; }
         Task Save();

@@ -82,9 +82,27 @@ namespace Amazon.BLL.Services
             var productDtos = _mapper.Map<IEnumerable<ProductDTO>>(products);
             return productDtos;
         }
+        //public async Task<ProductDTO> GetProduct(int id)
+        //{
+        //    var product = await _unitOfWork.Products.GetByIdAsync(id);
+        //    if (product == null)
+        //        throw new ValidationException("Product not found", nameof(id));
+
+        //    var productDto = _mapper.Map<ProductDTO>(product);
+        //    productDto.CategoryName = product.Category?.Name;
+
+        //    return productDto;
+        //}
+
         public async Task<ProductDTO> GetProduct(int id)
         {
-            var product = await _unitOfWork.Products.GetByIdAsync(id);
+            var product = await _context.Products
+                .Include(p => p.Category)
+                .Include(p => p.Features)
+                .Include(p => p.Details)
+                .Include(p => p.Tags)
+                .FirstOrDefaultAsync(p => p.Id == id);
+
             if (product == null)
                 throw new ValidationException("Product not found", nameof(id));
 
@@ -186,6 +204,23 @@ namespace Amazon.BLL.Services
             return _mapper.Map<IEnumerable<ProductDTO>>(products);
         }
 
+        public async Task<IEnumerable<ProductFeatureDTO>> GetFeaturesAsync(int productId)
+        {
+            var features = await _unitOfWork.ProductFeatures.FindAsync(f => f.ProductId == productId);
+            return _mapper.Map<IEnumerable<ProductFeatureDTO>>(features);
+        }
+
+        public async Task<IEnumerable<ProductDetailDTO>> GetDetailsAsync(int productId)
+        {
+            var details = await _unitOfWork.ProductDetails.FindAsync(d => d.ProductId == productId);
+            return _mapper.Map<IEnumerable<ProductDetailDTO>>(details);
+        }
+
+        public async Task<IEnumerable<ProductTagDTO>> GetTagsAsync(int productId)
+        {
+            var tags = await _unitOfWork.ProductTags.FindAsync(t => t.ProductId == productId);
+            return _mapper.Map<IEnumerable<ProductTagDTO>>(tags);
+        }
 
     }
 }

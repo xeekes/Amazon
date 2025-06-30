@@ -10,9 +10,8 @@
   display: flex;
   gap: 1.5rem;
   width: 100%;
-    @media (max-width: 625px) {
+    @media (max-width: 900px) {
       flex-direction: column;
-      
     }
   .image_and_info {
     display: flex;
@@ -31,10 +30,13 @@
   object-fit: contain;
   object-position: top;
   width: min-content;
-      @media (max-width: 1000px) {
-      width: 100%;
-      
-    }
+  @media (max-width: 1000px) {
+    width: 100%;
+  }
+  @media (max-width: 1000px) {
+    max-height: 50vh;
+
+  }
   }
   &_image,
   &_info {
@@ -85,6 +87,8 @@ min-width: 0;
         .featureItem {
           border-radius: 8px;
           padding: 1.5rem;
+          box-shadow: 0px 4px 11.5px -5px #2050AD40;
+
           background: $text-extra-light;
         }
       
@@ -121,19 +125,21 @@ min-width: 0;
     }
   }
   &_purchase{
-    max-width: 416px;
+    max-width: 247px;
     height: fit-content;
     width: 100%;
-    background: #FFFFFF;
+    background: $text-extra-light;
     padding: 1.5rem;
     display: flex;
     flex-direction: column;
+    box-shadow: 0px 4px 11.5px -5px #2050AD40;
+
     gap: 1rem;
       @media (max-width: 1000px) {
         max-width: 50%;
       
       } 
-          @media (max-width: 625px) {
+          @media (max-width: 768px) {
       max-width: 100%;
       
     }
@@ -149,7 +155,15 @@ min-width: 0;
       }
       .row{
         display: flex;
+        align-items: center;
         justify-content: space-between;
+        svg{
+          width: .75rem;
+          height: .75rem;
+        }
+        span{
+          color: $secondary;
+        }
       }
     }
     .buttons{
@@ -183,6 +197,9 @@ min-width: 0;
     grid-template-columns: repeat(3, 1fr);
     row-gap: 2.5rem;
     width: 100%;
+    @media (max-width: 900px){
+      grid-template-columns: repeat(2, 1fr);
+    }
     @media (max-width: 625px) {
       grid-template-columns: 1fr;
     }
@@ -199,4 +216,288 @@ min-width: 0;
       color: #4F4F4F;
     }
   }
+}
+
+
+.reviews_section{
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 3rem;
+  border-bottom: 2.5px solid $text-soft;
+  .review_section_container{
+    display: flex;
+    margin-top: 1.5rem;
+    gap: 1.5rem;
+    @media (max-width: 1100px) {
+      flex-direction: column;
+    }
+  }
+  .reviews_stats{
+    
+    max-width: 653px;
+    min-width: 550px;
+    height: min-content;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    gap: .75rem;
+    border-radius: 8px;
+    box-shadow: 0px 4px 11.5px -5px #2050AD40;
+    background: $text-extra-light;
+    @media (max-width: 1100px) {
+      max-width: 100%;
+    }
+    @media (max-width: 650px) {
+      min-width: 0;
+    }
+    &_stats{
+      display: flex;
+      width: 100%;
+      @media (max-width: 1100px) {
+        gap: 20%;
+      }
+      @media (max-width: 650px) {
+        flex-direction: column;
+        align-items: center;
+      }
+      &_left{
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        @media (max-width: 1100px) {
+          width: fit-content;
+        }
+        .inner{
+          display: flex;
+          flex-direction: column;
+          gap: .5rem;
+          align-items: center;
+          .reviews_stats_stats_number{
+            display: flex;
+            color: $text-dark;
+            align-items: baseline;
+            font-weight: 400;
+            font-size: 3rem;
+            line-height: 1;
+            letter-spacing: .5rem;
+            span{
+              font-weight: 600;
+              color: $text-dark;
+              font-size: 5rem;
+              line-height: 1;
+              letter-spacing: .5rem;
+            }
+          }
+
+          .stars{
+            display: flex;
+            svg{
+              width: 1rem;
+              height: 1rem;
+            }
+          }
+        }
+      }
+      &_right{
+        max-width: 324px;
+        width: 100%;
+        .row{
+          display: flex;
+          width: 100%;
+          align-items: center;
+          justify-content: space-between;
+          .progress_container{
+            width: 100%;
+            margin: 0 1.55rem 0 .75rem;
+            height: .75rem;
+            position: relative;
+            .progress{
+              width: 100%;
+              height: .75rem;
+              border-radius: 50px;
+              position: absolute;
+              top: 0;
+              left: 0;
+            }
+            .black_bg{
+              background: $text-dark;
+            }
+            .green_progress{
+              background: $primary;
+            }
+          }
+         
+        }
+      }
+    }
+    &_info{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: .75rem;
+
+      div, a{
+        display: flex;
+        gap: .5rem;
+        align-items: center;
+      }
+      p{
+        line-height: 1;
+      }
+    }
+    &_tags{
+      display: flex;
+      border-top: 2.5px solid $text-soft;
+      flex-direction: column;
+      padding-top: 1rem;
+      gap: .75rem;
+      h4{
+        @include text-bold;
+      }
+      .tags{
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        .tag{
+          background: $text-soft;
+          text-transform: capitalize;
+          border-radius: 4px;
+          padding: .5rem 1.25rem;
+        }
+      }
+    }
+  }
+  .reviews_full_block {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    .reviews_filter_bar{
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: top;
+      .rating_filters{
+        display: flex;
+        flex-wrap: wrap;
+        gap: .5rem;
+        align-items: center;
+        .active{
+          background: $text-soft;
+        }
+        button{
+          padding: .75rem 1.5rem;
+          border: 2.5px solid $secondary;
+          color: $text-dark;
+          border-radius: 4px;
+          display: flex;
+          align-items: center;
+          gap: .5rem;
+          // height: max-content;
+        }
+      }
+      .sort_select {
+        select {
+          padding: .75rem 1.5rem;
+          border: 1px solid #0E204280;
+          border-radius: 4px;
+          background: white;
+          font-size: 1rem;
+          line-height: 1.5rem;
+          font-weight: 500;
+        }
+      }
+    }
+    hr{
+        border: 2.5px solid $text-soft;
+        width: 100%;
+      }
+    .create_review_btn{
+      width: 100%;
+      text-align: start;
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      padding: .875rem 1.25rem;
+      border: 2.5px solid $secondary;
+      border-radius: 4px;
+      svg{
+        width: 1.75rem;
+        height: 1.75rem;
+      }
+    }
+    .reviews_list{
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        gap: 2rem;
+      .review_card{
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        padding-bottom: 2rem;
+        &:not(:last-child){
+          border-bottom: 2.5px solid $text-soft;
+        }
+        .review_header{
+          width: 100%;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: .5rem;
+          .avatar_and_name{
+            display: flex;
+            align-items: center;
+            gap: .75rem;
+            .avatar{
+              width: 2.5rem;
+              height: 2.5rem;
+            }
+            .name{
+
+            }
+          }
+          .date{
+
+          }
+        }
+        .review_rating{
+          display: flex;
+          align-items: center;
+          margin-bottom: 1rem;
+          svg{
+            width: 1.125rem;
+            height: 1.125rem;
+          }
+        }
+
+        .review_title{
+          @include text-bold;
+          margin-bottom: .5rem;
+        }
+        .review_text{
+          margin-bottom: 1.5rem;
+        }
+        .review_images{
+          display: flex;
+          flex-wrap: wrap;
+          gap: 1rem;
+          img{
+            width: 111px;
+            height: 111px;
+          
+          }
+        }
+      }
+    }
+    // button{
+    //   width: fit-content;
+    //   margin: 0 auto;
+    // }
+  }
+
+
+
 }

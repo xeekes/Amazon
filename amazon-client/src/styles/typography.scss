@@ -1,5 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=Lobster&family=Mulish:ital,wght@0,200..1000;1,200..1000&display=swap");
-
+@import "variables.scss";
 * {
   font-family: "Mulish", sans-serif;
 }
@@ -75,16 +75,20 @@ $fw-bold: 700;
 // === Usage ===
 p {
   @include text-regular;
+  color: $text-dark
 }
 
 h1 {
   @include h1;
+  color: $text-dark
 }
 
 h2 {
   @include h2;
+  color: $text-dark
 }
 
 h3 {
   @include h3;
+  color: $text-dark
 }

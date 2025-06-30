@@ -1,0 +1,26 @@
+@import "../styles/variables.scss";
+
+.window{
+    z-index: 10000;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: $secondary;
+    display: grid;
+    place-items: center;
+    .inner{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        h3{
+            color: $text-light;
+            margin: .5rem 0 2.5rem 0;
+        }
+        a, button{
+            max-width: 400px;
+            width: 100%;
+        }
+    }
+}

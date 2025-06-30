@@ -20,7 +20,12 @@ namespace Amazon.BLL.DTO
         public decimal Discount { get; set; }
         public decimal Rating { get; set; }
         public int ReviewsCount { get; set; }
+        public string Code { get; set; } = null!;
+        public int Amount { get; set; }
         public List<ProductAttributeDTO> Attributes { get; set; } = new();
+        public List<ProductFeatureDTO> Features { get; set; } = new();
+        public List<ProductDetailDTO> Details { get; set; } = new();
+        public List<ProductTagDTO> Tags { get; set; } = new();
 
     }
 

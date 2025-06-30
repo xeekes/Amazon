@@ -95,6 +95,26 @@ namespace Amazon.Controllers
             return Ok(products);
         }
 
+        [HttpGet("{id}/features")]
+        public async Task<IActionResult> GetFeatures(int id)
+        {
+            var features = await _productService.GetFeaturesAsync(id);
+            return Ok(features);
+        }
+
+        [HttpGet("{id}/details")]
+        public async Task<IActionResult> GetDetails(int id)
+        {
+            var details = await _productService.GetDetailsAsync(id);
+            return Ok(details);
+        }
+
+        [HttpGet("{id}/tags")]
+        public async Task<IActionResult> GetTags(int id)
+        {
+            var tags = await _productService.GetTagsAsync(id);
+            return Ok(tags);
+        }
 
 
     }

@@ -24,10 +24,21 @@ public class Repository<T> : IRepository<T> where T : class
     }
 
 
-    public async Task<IEnumerable<T>> GetAllAsync()
+    public async Task<IEnumerable<T>> GetAllAsync(
+        Expression<Func<T, bool>>? predicate = null,
+        Func<IQueryable<T>, IQueryable<T>>? include = null)
     {
-        return await dbSet.ToListAsync();
+        IQueryable<T> query = db.Set<T>();
+
+        if (predicate != null)
+            query = query.Where(predicate);
+
+        if (include != null)
+            query = include(query);
+
+        return await query.ToListAsync();
     }
+
 
 
     public async Task<T?> GetByIdAsync(int id)
