@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Amazon.BLL.DTO
 {
-    public class ProductFilterDto
+    public class ProductFilterDTO
     {
         public int? CategoryId { get; set; }
         public bool IncludeSubcategories { get; set; } = true;

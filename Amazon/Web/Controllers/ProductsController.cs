@@ -2,6 +2,7 @@
 using Amazon.BLL.Interfaces;
 using Amazon.BLL.Services;
 using Microsoft.AspNetCore.Mvc;
+using Newtonsoft.Json;
 
 namespace Amazon.Controllers
 {
@@ -11,7 +12,6 @@ namespace Amazon.Controllers
     {
         private readonly IProductService _productService;
         private readonly IAttributeService _attributeService;
-
 
         public ProductsController(IProductService productService, IAttributeService attributeService)
         {
@@ -66,6 +66,16 @@ namespace Amazon.Controllers
             return Ok();
         }
 
+        [HttpGet("attributes/all")]
+        public async Task<IActionResult> GetAllAttributes()
+        {
+            var attributes = await _productService.GetAllAttributesAsync();
+            return Ok(attributes);
+        }
+
+
+
+
         // Получение атрибутов по категории
         [HttpGet("attributes/{categoryId}")]
         public async Task<IActionResult> GetAttributesByCategory(int categoryId)
@@ -86,6 +96,36 @@ namespace Amazon.Controllers
                 categoryId, filters, sort, minPrice, maxPrice, ratings);
             return Ok(products);
         }
+        [HttpGet("search-filtered")]
+        public async Task<IActionResult> SearchWithFilters(
+     [FromQuery] string query,
+     [FromQuery] string? filters,
+     [FromQuery] string? sort,
+     [FromQuery] decimal? minPrice,
+     [FromQuery] decimal? maxPrice,
+     [FromQuery(Name = "rating[]")] List<int>? ratings)
+        {
+            Dictionary<string, string[]> parsedFilters = new();
+
+            if (!string.IsNullOrEmpty(filters))
+            {
+                try
+                {
+                    parsedFilters = JsonConvert.DeserializeObject<Dictionary<string, string[]>>(filters);
+                }
+                catch (Exception ex)
+                {
+                    return BadRequest($"Failed to parse filters: {ex.Message}");
+                }
+            }
+
+            var products = await _productService.SearchWithFiltersAsync(
+                query, parsedFilters, sort, minPrice, maxPrice, ratings
+            );
+
+            return Ok(products);
+        }
+
 
 
         [HttpGet("trending")]

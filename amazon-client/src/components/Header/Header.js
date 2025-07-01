@@ -20,6 +20,7 @@ export default function Header() {
   const [cartOpen, setCartOpen] = useState(false);
   const toggleMenu = () => setBurgerOpen(!burgerOpen);
   const navigate = useNavigate();
+    const [searchTerm, setSearchTerm] = useState("");
   const handleUserClick = () => {
     if (user) {
       navigate("/profile");
@@ -27,7 +28,12 @@ export default function Header() {
       setAuthOpen(true);
     }
   };
-
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (searchTerm.trim()) {
+      navigate(`/search?q=${encodeURIComponent(searchTerm)}`);
+    }
+  };
   return (
     <>
       <header className={styles.header}>
@@ -45,9 +51,11 @@ export default function Header() {
               <Logo className={styles.logo}></Logo>
             </Link>
           </div>
-          <form>
+          <form onSubmit={handleSubmit}>
             <input
               className={styles.search_input}
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
               type="text"
               placeholder="Search"
             ></input>

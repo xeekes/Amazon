@@ -1,5 +1,10 @@
-export default function PriceRange({ value, onChange }) {
-  const [min, max] = value;
+export default function PriceRange({ value = [0, 1000], onChange }) {
+  const [min, max] = Array.isArray(value) ? value : [0, 1000];
+
+  // остальной код
+
+
+
 
   return (
     <div>

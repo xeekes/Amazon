@@ -1,4 +1,5 @@
 ﻿using Amazon.BLL.DTO;
+using Amazon.DAL.Entities;
 
 namespace Amazon.BLL.Interfaces
 {
@@ -17,9 +18,19 @@ namespace Amazon.BLL.Interfaces
             decimal? minPrice,
             decimal? maxPrice,
             List<int>? ratings);
+        Task<List<AttributeDTO>> GetAllAttributesAsync();
 
         Task<IEnumerable<ProductDTO>> GetTrendingAsync();
         Task<IEnumerable<ProductDTO>> GetFilteredProductsAsync(int? categoryId, bool? isTrending, bool? hasDiscount);
+        List<int> GetAllNestedCategoryIds(List<Category> all, int rootId);
+        Task<IEnumerable<ProductDTO>> SearchWithFiltersAsync(
+            string query,
+            Dictionary<string, string[]> filters,
+            string? sort,
+            decimal? minPrice,
+            decimal? maxPrice,
+            List<int>? ratings
+        );
 
         Task<IEnumerable<ProductFeatureDTO>> GetFeaturesAsync(int productId);
         Task<IEnumerable<ProductDetailDTO>> GetDetailsAsync(int productId);

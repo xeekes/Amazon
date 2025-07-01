@@ -28,8 +28,9 @@ export default function AttributeFilterBlock({
         onChange={(e) => setSearch(e.target.value)}
       />
       <div className={styles.options}>
-        {filteredValues.map((value) => (
-          <label key={value} className={styles.checkboxLabel}>
+{filteredValues.map((value, index) => (
+  <label key={`${title}-${value}-${index}`} className={styles.checkboxLabel}>
+
             <input
               type="checkbox"
               checked={selectedValues?.includes(value) || false}

@@ -23,6 +23,7 @@ namespace Amazon.BLL.Services
             _context = context;
         }
 
+ 
 
         public async Task CreateProductAsync(ProductCreateDTO dto)
         {
@@ -192,7 +193,12 @@ namespace Amazon.BLL.Services
                 .AsQueryable();
 
             if (categoryId.HasValue)
-                query = query.Where(p => p.CategoryId == categoryId.Value);
+            {
+                var allCategories = await _context.Categories.ToListAsync();
+                var categoryIds = GetAllNestedCategoryIds(allCategories, categoryId.Value);
+                query = query.Where(p => categoryIds.Contains(p.CategoryId));
+            }
+
 
             if (isTrending.HasValue && isTrending.Value)
                 query = query.Where(p => p.IsTrending);
@@ -203,6 +209,86 @@ namespace Amazon.BLL.Services
             var products = await query.ToListAsync();
             return _mapper.Map<IEnumerable<ProductDTO>>(products);
         }
+        public List<int> GetAllNestedCategoryIds(List<Category> all, int rootId)
+        {
+            var result = new List<int> { rootId };
+            var children = all.Where(c => c.ParentId == rootId).ToList();
+
+            foreach (var child in children)
+                result.AddRange(GetAllNestedCategoryIds(all, child.Id));
+
+            return result;
+        }
+        public async Task<IEnumerable<ProductDTO>> SearchWithFiltersAsync(
+            string query,
+            Dictionary<string, string[]> filters,
+            string? sort,
+            decimal? minPrice,
+            decimal? maxPrice,
+            List<int>? ratings)
+        {
+            var searchQuery = _context.Products
+                .Include(p => p.Attributes).ThenInclude(a => a.AttributeDefinition)
+                .Where(p => p.Name.Contains(query) || p.Description.Contains(query))
+                .AsQueryable();
+
+            foreach (var filter in filters)
+            {
+                if (filter.Value == null || filter.Value.Length == 0)
+                    continue;
+
+                searchQuery = searchQuery.Where(p =>
+                    p.Attributes.Any(a =>
+                        a.AttributeDefinition.Name == filter.Key &&
+                        filter.Value.Contains(a.Value)
+                    )
+                );
+            }
+
+
+            // Цена
+            if (minPrice.HasValue)
+                searchQuery = searchQuery.Where(p => p.Price >= minPrice.Value);
+            if (maxPrice.HasValue)
+                searchQuery = searchQuery.Where(p => p.Price <= maxPrice.Value);
+
+            // Рейтинг
+            if (ratings is { Count: > 0 })
+                searchQuery = searchQuery.Where(p => ratings.Contains((int)p.Rating));
+
+            // Сортировка
+            searchQuery = sort switch
+            {
+                "cheap" => searchQuery.OrderBy(p => p.Price),
+                "expensive" => searchQuery.OrderByDescending(p => p.Price),
+                "rating" => searchQuery.OrderByDescending(p => p.Rating),
+                _ => searchQuery
+            };
+
+            var products = await searchQuery.ToListAsync();
+            return _mapper.Map<IEnumerable<ProductDTO>>(products);
+        }
+
+        public async Task<List<AttributeDTO>> GetAllAttributesAsync()
+        {
+            var attributes = await _context.ProductAttributes
+                .Include(a => a.AttributeDefinition)
+                .ToListAsync();
+
+            var grouped = attributes
+                .Where(a => a.AttributeDefinition != null)
+                .GroupBy(a => a.AttributeDefinition.Name)
+                .Select(g => new AttributeDTO
+                {
+                    Name = g.Key,
+                    Values = g.Select(a => a.Value).Distinct().ToList()
+                })
+                .ToList();
+
+            return grouped;
+        }
+
+
 
         public async Task<IEnumerable<ProductFeatureDTO>> GetFeaturesAsync(int productId)
         {

@@ -20,6 +20,7 @@ import CategoryTree from "./pages/CategoryTree";
 import AuthFlow from "./components/AuthFlow/AuthFlow";
 import CartModal from "./components/CartModal/CartModal";
 import NotFoundPage from "./pages/NotFoundPage";
+import SearchPage from "./pages/SearchPage";
 // вложенный компонент, в котором уже можно использовать useLocation()
 function AppContent() {
   const location = useLocation();
@@ -61,6 +62,7 @@ function AppContent() {
           <Route path="/category/:categoryId" element={<CategoryPage />} />
           <Route path="/categoryTree" element={<CategoryTree />} />
           <Route path="*" element={<NotFoundPage />} />
+          <Route path="/search" element={<SearchPage />} />
         </Routes>
 
         {authOpen && <AuthFlow onClose={closeAuth} />}

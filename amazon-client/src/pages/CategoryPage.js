@@ -39,21 +39,22 @@ export default function CategoryPage() {
     setProducts(allProducts);
   };
 
-  const fetchProducts = async () => {
-    const query = new URLSearchParams();
-    query.append("categoryId", categoryId);
-    query.append("sort", sort);
-    query.append("minPrice", priceRange[0]);
-    query.append("maxPrice", priceRange[1]);
-    rating.forEach((r) => query.append("rating[]", r));
+const fetchProducts = async () => {
+  const query = new URLSearchParams();
+  query.append("categoryId", categoryId);
+  query.append("includeSubcategories", "true"); // <== важно
+  query.append("sort", sort);
+  query.append("minPrice", priceRange[0]);
+  query.append("maxPrice", priceRange[1]);
+  rating.forEach((r) => query.append("rating[]", r));
+  Object.entries(filters).forEach(([key, values]) => {
+    values.forEach((value) => query.append(`filters[${key}]`, value));
+  });
 
-    Object.entries(filters).forEach(([key, values]) => {
-      values.forEach((value) => query.append(`filters[${key}]`, value));
-    });
+  const res = await axios.get(`/products/filtered?${query.toString()}`);
+  setProducts(res.data);
+};
 
-    const res = await axios.get(`/products/filtered?${query.toString()}`);
-    setProducts(res.data);
-  };
 
   const handleFilterChange = (attrName, value) => {
     setFilters((prev) => {
@@ -64,83 +65,65 @@ export default function CategoryPage() {
       return { ...prev, [attrName]: updated };
     });
   };
-  useEffect(() => {
-    if (!categoryId) return;
+useEffect(() => {
+  if (!categoryId) return;
 
-    // 👇 Сбрасываем старые данные при переходе
-    setCategory(null);
-    setSubcategories([]);
-    setProducts([]);
-    setAttributes([]);
-    setFilters({});
+  setCategory(null);
+  setSubcategories([]);
+  setProducts([]);
+  setAttributes([]);
+  setFilters({});
 
-    const fetchCategoryData = async () => {
-      try {
-        const res = await axios.get(`/categories/${categoryId}`);
-        setCategory(res.data);
-
-        if (res.data.subcategories && res.data.subcategories.length > 0) {
-          setSubcategories(res.data.subcategories);
-          await fetchSubcategoryProducts(res.data.subcategories);
-        } else {
-          await fetchAttributes();
-          await fetchProducts();
-        }
-      } catch (error) {
-        console.error("Failed to load category", error);
-      }
-    };
-
-    fetchCategoryData();
-  }, [categoryId]);
-  useEffect(() => {
-    if (category && subcategories.length === 0) {
-      fetchProducts();
+  const fetchCategoryData = async () => {
+    try {
+      const res = await axios.get(`/categories/${categoryId}`);
+      setCategory(res.data);
+      setSubcategories(res.data.subcategories || []);
+      await fetchAttributes();
+      await fetchProducts(); // загрузи начальные товары
+    } catch (error) {
+      console.error("Failed to load category", error);
     }
-  }, [filters, sort, priceRange, rating, category, subcategories]);
+  };
+
+  fetchCategoryData();
+}, [categoryId]); // ❗ только categoryId
+useEffect(() => {
+  if (category && subcategories.length === 0) {
+    fetchProducts();
+  }
+}, [filters, sort, priceRange, rating]);
+
 
   return (
     <section className={styles.categoryPage}>
       <div className={`container ${styles.categoryPage_container}`}>
         <h1>{category?.name || "Category"}</h1>
 
-        {subcategories.length > 0 ? (
-          <>
-            <div className={styles.subcategoryCards}>
-              {subcategories.map((sub) => (
-                <CategoryCard key={sub.id} category={sub} />
-              ))}
-            </div>
-            <section className={styles.products}>
-              {products.length === 0 ? (
-                <p>No products found</p>
-              ) : (
-                products.map((product) => (
-                  <ProductCard key={product.id} product={product} />
-                ))
-              )}
-            </section>
-          </>
-        ) : (
-          <div className={styles.layout}>
-            <AttributeFilters
-              attributes={attributes}
-              filters={filters}
-              onFilterChange={handleFilterChange}
-            />
-
-            <section className={styles.products}>
-              <SortDropdown sort={sort} onChange={setSort} />
-              {products.length === 0 ? (
-                <p>No products found</p>
-              ) : (
-                products.map((product) => (
-                  <ProductCard key={product.id} product={product} />
-                ))
-              )}
-            </section>
-          </div>
-        )}
+{subcategories.length > 0 && (
+  <div className={styles.subcategoryCards}>
+    {subcategories.map((sub) => (
+      <CategoryCard key={sub.id} category={sub} />
+    ))}
+  </div>
+)}
+<div className={styles.layout}>
+  <AttributeFilters
+    attributes={attributes}
+    filters={filters}
+    onFilterChange={handleFilterChange}
+  />
+  <section className={styles.products}>
+    <SortDropdown sort={sort} onChange={setSort} />
+    {products.length === 0 ? (
+      <p>No products found</p>
+    ) : (
+      products.map((product) => (
+        <ProductCard key={product.id} product={product} />
+      ))
+    )}
+  </section>
+</div>
       </div>
     </section>
   );
