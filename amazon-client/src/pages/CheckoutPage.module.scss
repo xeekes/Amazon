@@ -1,0 +1,118 @@
+@import "../styles/variables.scss";
+
+.checkoutPage {
+  padding: 2rem 0;
+  width: 100%;
+  .container{
+    width: 100%;
+    display: flex;
+    gap: 1.5rem;
+    @media (max-width: 1200px) {
+      flex-direction: column;
+    }
+    .left{
+      width: 100%;
+      
+      display: flex;  
+      flex-direction: column;
+      gap: 1.5rem;
+      .group{
+        border-top: 1.5px solid $text-soft;
+        padding-top: 1.5rem;
+
+      }
+      .row{
+        display: flex;
+        width: 100%;
+        gap: 1.5rem;
+         @media (max-width: 625px) {
+      flex-direction: column;
+      }
+        div{
+          width: 100%;
+        }
+      }
+      .paymentMethods{
+        display: flex;
+        width: 100%;
+        margin-top: 1.5rem;
+        button{
+          width: 100%;
+          text-align: start;
+          padding: .625rem .75rem;
+          border-radius: 4px;
+          border: 1.5px $secondary solid;
+        }
+        .selected{
+          background: $primary;
+          border: 1.5px $primary solid;
+        }
+        div{
+          width: 100%;
+        }
+        gap: 1.5rem;
+        align-items: center;
+      }
+    }
+    .right{
+      max-width: 653px;
+      width: 100%;
+      height: fit-content;
+      border-radius: 8px;
+      background: $text-extra-light;
+      padding: 1.5rem;
+       @media (max-width: 1200px) {
+       margin: 0 auto;
+      }
+      h2{
+        padding-bottom: 1.5rem;
+        
+      }
+      ul{
+        display: flex;
+        padding: 1rem;
+        border-bottom: 1.5px solid $text-soft;
+        border-top: 1.5px solid $text-soft;
+        flex-direction: column;
+        gap: 2rem;
+        width: 100%;
+        li{
+          width: 100%;
+          display: flex;
+          justify-content: space-between;
+          span{
+            max-width: 342px;
+          }
+                     .price{
+                        display: flex;
+                        flex-direction: column;
+                        align-items: end;
+                        gap: .5rem;
+                        .compound_price{
+                            display: flex;
+                            gap: .25rem;
+                            align-items: end;
+                            line-height: 1;
+                        }
+                    }
+        }
+      }
+      .total{
+        display: flex;
+        justify-content: end;
+        align-items: center;
+        gap: 2rem;
+        padding: 1.5rem 0;
+      }
+      button{
+        width: 100%;
+        margin-bottom: .5rem;
+      }
+      .terms{
+        width: 100%;
+        text-align: center;
+        
+      }
+    }
+  }
+}

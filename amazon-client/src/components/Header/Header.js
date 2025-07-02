@@ -23,7 +23,7 @@ export default function Header() {
     const [searchTerm, setSearchTerm] = useState("");
   const handleUserClick = () => {
     if (user) {
-      navigate("/profile");
+      navigate("/account");
     } else {
       setAuthOpen(true);
     }
@@ -67,7 +67,7 @@ export default function Header() {
             />
           </form>
           <div className={styles.header_icons}>
-            <button onClick={handleUserClick} className={styles.profile}>
+            <button onClick={handleUserClick} className={styles.account}>
               <User />
             </button>
             <Link to="#" className={styles.cart} onClick={() => setCartOpen(true)}>

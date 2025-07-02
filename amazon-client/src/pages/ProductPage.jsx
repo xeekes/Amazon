@@ -122,8 +122,7 @@ const handleSeeMore = () => {
             headers: { Authorization: `Bearer ${token}` },
           });
         }
-
-        alert("Added to server cart!");
+    openCart();
       } catch (err) {
         console.error("Add to cart error:", err);
         alert("Failed to add to server cart");

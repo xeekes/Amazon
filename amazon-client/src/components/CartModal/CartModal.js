@@ -7,12 +7,13 @@ import Plus from "../../iconComponents/Plus";
 import Minus from "../../iconComponents/Minus";
 import axios from "../../api/axios";
 import Catalog from "../Catalog/Catalog";
+import { useNavigate } from "react-router-dom";
 import Button from "../Button/Button";
 import PriceDisplay from "../PriceDisplay/PriceDisplay";
 import { Close } from "../../iconComponents";
 export default function CartModal({ onClose }) {
   const [cart, setCart] = useState([]);
-
+const navigate = useNavigate();
   useEffect(() => {
     const token = localStorage.getItem("token");
 
@@ -128,7 +129,12 @@ export default function CartModal({ onClose }) {
                 <div className={styles.checkout}>
                     <h2>Total: </h2>
                     <PriceDisplay price={Number(getTotal())} color="#0e2042"  fontSize1={2}  fontSize2={1}/>
-                    <Button>Checkout</Button>
+                    <Button onClick={() => {
+                        onClose();
+                        navigate("/checkout");
+                      }}>Checkout
+                    </Button>
+
                 </div>
             </div>
           </>

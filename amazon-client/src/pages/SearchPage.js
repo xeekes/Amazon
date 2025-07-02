@@ -2,14 +2,15 @@ import { useSearchParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import qs from "qs";
 import axios from "../api/axios";
-
+import TopFiltersBar from "../components/TopFiltersBar/TopFiltersBar";
+import ProductList from "../components/ProductList/ProductList";
 import ProductCard from "../components/ProductCard/ProductCard";
 import AttributeFilters from "../components/AttributeFilters/AttributeFilters";
 import SortDropdown from "../components/SortDropdown/SortDropdown";
 import PriceRange from "../components/PriceRange/PriceRange";
 import RatingFilter from "../components/RatingFilter/RatingFilter";
 import styles from "./CategoryPage.module.scss";
-
+import ProductsWithFilters from "../components/ProductsWithFilters/ProductsWithFilters";
 export default function SearchPage() {
   const [params] = useSearchParams();
   const keyword = params.get("q");
@@ -47,7 +48,7 @@ const fetchAttributes = async () => {
         setProducts([]);
         return;
       }
-      
+
 const cleanFilters = Object.fromEntries(
   Object.entries(filters).filter(([_, arr]) => arr.length > 0)
 );
@@ -99,28 +100,20 @@ useEffect(() => {
     <section className={styles.categoryPage}>
       <div className={`container ${styles.categoryPage_container}`}>
         <h1>Search results for "{keyword}"</h1>
-        <div className={styles.layout}>
-          <AttributeFilters
-            attributes={attributes}
-            filters={filters}
-            onFilterChange={handleFilterChange}
-          />
-          <section className={styles.products}>
-            <SortDropdown sort={sort} onChange={setSort} />
-            <PriceRange value={priceRange} onChange={setPriceRange} />
-            <RatingFilter selected={rating} onChange={setRating} />
-            {products.length === 0 ? (
-              <p>No products found.</p>
-            ) : (
-              <>
-                {products.map((product) => {
-                  console.log("🧱 product", product);
-                  return <ProductCard key={product.id} product={product} />;
-                })}
-              </>
-            )}
-          </section>
-        </div>
+<ProductsWithFilters
+  attributes={attributes}
+  filters={filters}
+  onFilterChange={handleFilterChange}
+  sort={sort}
+  setSort={setSort}
+  priceRange={priceRange}
+  
+  setPriceRange={setPriceRange}
+  rating={rating}
+  setRating={setRating}
+  products={products}
+/>
+
       </div>
     </section>
   );

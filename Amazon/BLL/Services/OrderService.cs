@@ -87,7 +87,8 @@ namespace Amazon.BLL.Services
                     ProductId = i.ProductId,
                     ProductName = i.Product.Name,
                     Price = i.Price,
-                    Quantity = i.Quantity
+                    Quantity = i.Quantity,
+                    ImageUrl = i.Product.ImageUrl // ?? добавлено
                 }).ToList()
             });
         }

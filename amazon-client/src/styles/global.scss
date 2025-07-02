@@ -60,6 +60,7 @@ main {
   padding-top: 2.5rem;
   display: flex;
   flex: 1;
+  
   flex-direction: column;
   @media (max-width: 1100px) {
     gap: 2rem;

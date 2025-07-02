@@ -63,7 +63,8 @@ namespace Amazon.BLL.Services
             var categories = await _unitOfWork.Categories.GetAllWithIncludeAsync(c => c.Subcategories);
             var rootCategories = categories.Where(c => c.ParentId == null);
 
-            return rootCategories.Select(MapTree).ToList();
+            return rootCategories.Select(c => MapTree(c)).Where(x => x != null).ToList();
+
         }
         public async Task<CategoryTreeDTO> GetCategoryTreeByIdAsync(int id)
         {
@@ -77,13 +78,30 @@ namespace Amazon.BLL.Services
             return MapTree(category);
         }
 
-        private CategoryTreeDTO MapTree(Category category) => new()
+        private CategoryTreeDTO MapTree(Category category, HashSet<int>? visitedIds = null)
         {
-            Id = category.Id,
-            Name = category.Name,
-            ImageUrl = category.ImageUrl,
-            Subcategories = category.Subcategories?.Select(MapTree).ToList() ?? new()
-        };
+            visitedIds ??= new HashSet<int>();
+
+            if (visitedIds.Contains(category.Id))
+            {
+                // Цикл найден, пропускаем
+                return null;
+            }
+
+            visitedIds.Add(category.Id);
+
+            return new CategoryTreeDTO
+            {
+                Id = category.Id,
+                Name = category.Name,
+                ImageUrl = category.ImageUrl,
+                Subcategories = category.Subcategories?
+                    .Select(sub => MapTree(sub, new HashSet<int>(visitedIds))) // копия чтобы не мешать параллельным веткам
+                    .Where(dto => dto != null)
+                    .ToList() ?? new List<CategoryTreeDTO>()
+            };
+        }
+
 
 
     }

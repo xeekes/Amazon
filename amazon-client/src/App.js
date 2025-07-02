@@ -7,9 +7,10 @@ import Footer from "./components/Footer/Footer";
 import GlobalLoader from "./components/Loader/Loader";
 import HomePage from "./pages/HomePage";
 import LoginPage from "./pages/LoginPage";
+import CheckoutPage from './pages/CheckoutPage';
 import RegisterPage from "./pages/RegisterPage";
 import CartPage from "./pages/CartPage";
-import ProfilePage from "./pages/ProfilePage";
+import AccountPage from "./pages/AccountPage";
 import ProductPage from "./pages/ProductPage";
 import AdminPage from "./pages/AdminPage";
 import OrdersPage from "./pages/OrdersPage";
@@ -56,13 +57,17 @@ function AppContent() {
           <Route path="/cart" element={<CartPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
-          <Route path="/profile" element={<ProfilePage />} />
+          <Route path="/account" element={<AccountPage />} />
           <Route path="/admin" element={<AdminPage />} />
           <Route path="/orders" element={<OrdersPage />} />
           <Route path="/category/:categoryId" element={<CategoryPage />} />
           <Route path="/categoryTree" element={<CategoryTree />} />
           <Route path="*" element={<NotFoundPage />} />
           <Route path="/search" element={<SearchPage />} />
+
+
+<Route path="/checkout" element={<CheckoutPage />} />
+
         </Routes>
 
         {authOpen && <AuthFlow onClose={closeAuth} />}

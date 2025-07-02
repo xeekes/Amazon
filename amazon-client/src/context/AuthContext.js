@@ -1,31 +1,42 @@
 import { createContext, useContext, useEffect, useState } from "react";
-
+import axios from "../api/axios";
 const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [authOpen, setAuthOpen] = useState(false);
   const [authMode, setAuthMode] = useState("login");
+  // Загружаем пользователя при наличии токена
+useEffect(() => {
+  const token = localStorage.getItem("token");
+  if (token) {
+    axios.get("/user/account", {
+      headers: { Authorization: `Bearer ${token}` },
+    })
+    .then((res) => setUser(res.data))
+    .catch(() => {
+      localStorage.removeItem("token");
+      setUser(null);
+    });
+  }
+}, []);
 
-  useEffect(() => {
-    const token = localStorage.getItem("token");
-    const name = localStorage.getItem("userName");
-    if (token && name) {
-      setUser({ name });
-    }
-  }, []);
 
-  const login = ({ token, name }) => {
+  // Логин: сохраняем токен и загружаем данные пользователя
+  const login = async ({ token }) => {
     localStorage.setItem("token", token);
-    localStorage.setItem("userName", name);
-    setUser({ name });
+    try {
+      const res = await axios.get("/user/account");
+      setUser(res.data);
+    } catch {
+      setUser(null);
+      localStorage.removeItem("token");
+    }
   };
 
+  // Логаут: очищаем всё
   const logout = () => {
     localStorage.removeItem("token");
-    localStorage.removeItem("userName");
-    localStorage.removeItem("userEmail");
-    localStorage.removeItem("userRole");
     setUser(null);
   };
 
@@ -42,12 +53,12 @@ export const AuthProvider = ({ children }) => {
 
   const closeAuth = () => setAuthOpen(false);
 
-  // ВОТ ЗДЕСЬ — value, который ты передаёшь всем дочерним компонентам
   return (
     <AuthContext.Provider
       value={{
         user,
         login,
+        setUser,
         logout,
         authOpen,
         authMode,
@@ -61,5 +72,4 @@ export const AuthProvider = ({ children }) => {
   );
 };
 
-// Хук для использования
 export const useAuth = () => useContext(AuthContext);

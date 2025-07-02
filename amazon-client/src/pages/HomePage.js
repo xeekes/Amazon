@@ -2,12 +2,13 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules"; // ✅ импорт Navigation
 import "swiper/css";
 import "swiper/css/navigation";
-import { ArrowLeft, ArrowRight } from "../iconComponents/index";
+import { ArrowLeft, ArrowRight, Category } from "../iconComponents/index";
 import axios from "../api/axios";
 import { useEffect, useState } from "react";
 import styles from "./HomePage.module.scss";
 import SwiperNav from "../components/SwiperNav/SwiperNav"; // Импортируем компонент SwiperNav
 import ProductSlider from "../components/ProductSlider/ProductSlider"; // Импортируем компонент ProductSlider
+import CategorySlider from "../components/CategorySlider/CategorySlider";
 import Button from "../components/Button/Button"; // Импортируем компонент Button
 import textBg from "../images/auth-banner-text-bg.png";
 import { Link } from "react-router-dom";
@@ -52,7 +53,9 @@ export default function HomePage() {
 
         <SwiperNav bordered={true} position="inside" />
       </Swiper>
+      <CategorySlider title="Popular categories" filter="popular" />
       <ProductSlider cardSmall={true} title="Trending Now" type="trending" />
+      <CategorySlider title="All categories" />
       <ProductSlider cardSmall={true} title="On Sale" type="sale" />
       {!user && (
         <div className={styles.auth_section}>

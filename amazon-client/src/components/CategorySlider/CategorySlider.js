@@ -1,12 +1,12 @@
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import { useEffect, useState } from "react";
-import axios from "../api/axios";
+import axios from "../../api/axios";
 import { Link } from "react-router-dom";
 import styles from "./CategorySlider.module.scss";
-import SwiperNav from "./SwiperNav";
-
-export default function CategorySlider() {
+import SwiperNav from "../SwiperNav/SwiperNav";
+import { ArrowRight } from "../../iconComponents";
+export default function CategorySlider({ title = "Popular categories" }) {
   const [categories, setCategories] = useState([]);
 
   useEffect(() => {
@@ -15,11 +15,9 @@ export default function CategorySlider() {
 
   return (
     <div className={styles.wrapper}>
-      <h2>Categories</h2>
       <Swiper
         spaceBetween={20}
-        slidesPerView={4}
-        loop
+        slidesPerView={5}
         navigation={{
           nextEl: ".swiper-button-next",
           prevEl: ".swiper-button-prev",
@@ -27,8 +25,14 @@ export default function CategorySlider() {
       >
         {categories.map((cat) => (
           <SwiperSlide key={cat.id}>
-            <Link to={`/category/${cat.id}`} className={styles.categoryCard}>
-              <div className={styles.cardContent}>{cat.name}</div>
+            <Link to={`/category/${cat.id}`} className={styles.card}>
+              <img
+                src={cat.imageUrl || "/images/categories/category-placeholder.png"}
+                alt={cat.name}
+                className={styles.image}
+              />
+                <p className={styles.title}>{cat.name}</p>
+                <span className={styles.link}>See all <ArrowRight></ArrowRight></span>
             </Link>
           </SwiperSlide>
         ))}

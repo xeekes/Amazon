@@ -3,6 +3,7 @@ using Amazon.BLL.Interfaces;
 using Amazon.BLL.DTO;
 using Microsoft.AspNetCore.Authorization;
 using System.Security.Claims;
+using System.ComponentModel.DataAnnotations;
 
 namespace Amazon.Controllers
 {
@@ -35,18 +36,51 @@ namespace Amazon.Controllers
         }
 
         [Authorize]
-        [HttpGet("profile")]
+        [HttpGet("account")]
         public async Task<IActionResult> GetProfile()
         {
-            var userIdString = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            if (string.IsNullOrEmpty(userIdString)) return BadRequest("User ID not found");
+            try
+            {
+                var userIdString = User.FindFirstValue(ClaimTypes.NameIdentifier);
+                if (string.IsNullOrEmpty(userIdString)) return BadRequest("User ID not found");
 
-            int userId = int.Parse(userIdString);
-            var user = await _userService.GetByIdAsync(userId);
-            if (user == null) return NotFound();
-
-            return Ok(user);
+                int userId = int.Parse(userIdString);
+                var user = await _userService.GetByIdAsync(userId);
+                return Ok(user);
+            }
+            catch (ValidationException ex)
+            {
+                return NotFound(ex.Message);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, "Internal server error: " + ex.Message);
+            }
         }
+        [Authorize]
+        [HttpPut("account/photo")]
+        public async Task<IActionResult> UpdatePhoto([FromForm] IFormFile photo)
+        {
+            try
+            {
+                var userIdString = User.FindFirstValue(ClaimTypes.NameIdentifier);
+                if (string.IsNullOrEmpty(userIdString)) return BadRequest("User ID not found");
+
+                int userId = int.Parse(userIdString);
+                await _userService.UpdatePhotoAsync(userId, photo);
+                return Ok();
+            }
+            catch (ValidationException ex)
+            {
+                return BadRequest(ex.Message);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, "Internal server error: " + ex.Message);
+            }
+        }
+
+
 
         [HttpPost]
         public async Task<IActionResult> Add([FromBody] UserDTO dto)
@@ -55,12 +89,29 @@ namespace Amazon.Controllers
             return Ok();
         }
 
+        [Authorize]
         [HttpPut]
-        public async Task<IActionResult> Update([FromBody] UserDTO dto)
+        public async Task<IActionResult> UpdateCurrentUser([FromBody] UpdateUserDTO dto)
         {
-            await _userService.UpdateAsync(dto);
-            return Ok();
+            try
+            {
+                var userIdString = User.FindFirstValue(ClaimTypes.NameIdentifier);
+                if (string.IsNullOrEmpty(userIdString)) return BadRequest("User ID not found");
+
+                int userId = int.Parse(userIdString);
+                await _userService.UpdateByUserAsync(userId, dto);
+                return Ok();
+            }
+            catch (ValidationException ex)
+            {
+                return BadRequest(ex.Message);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, "Internal server error: " + ex.Message);
+            }
         }
+
 
         [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(int id)

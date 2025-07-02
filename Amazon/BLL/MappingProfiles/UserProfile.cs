@@ -9,6 +9,9 @@ namespace Amazon.BLL.MappingProfiles
         public UserProfile()
         {
             CreateMap<User, UserDTO>().ReverseMap();
+            CreateMap<UpdateUserDTO, User>()
+                .ForAllMembers(opt => opt.Condition((src, dest, srcMember) => srcMember != null));
+
         }
     }
 }

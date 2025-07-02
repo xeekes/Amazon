@@ -29,36 +29,33 @@ export default function ProductSlider({
   return (
     <div className={styles.productSlider_wrapper}>
       <h2>{title}</h2>
-      <Swiper
-        className={styles.slider}
-        spaceBetween={20}
-        breakpoints={{
-          640: {
-            slidesPerView: 1,
-          },
-          768: {
-            slidesPerView: 2,
-          },
-          1024: {
-            slidesPerView: 4,
-          },
-          1450: {
-            slidesPerView: 6,
-          },
-        }}
-        loop
-        navigation={{
-          nextEl: ".swiper-button-next",
-          prevEl: ".swiper-button-prev",
-        }}
-      >
-        {products.map((product) => (
-          <SwiperSlide key={product.id}>
-            <ProductCard product={product} small={cardSmall} />
-          </SwiperSlide>
-        ))}
-        <SwiperNav bordered position="inside" />
-      </Swiper>
+<div className={styles.sliderWrapper}>
+  <Swiper
+    className={styles.slider}
+    spaceBetween={20}
+    breakpoints={{
+      640: { slidesPerView: 1 },
+      768: { slidesPerView: 2 },
+      1024: { slidesPerView: 4 },
+      1450: { slidesPerView: 6 },
+    }}
+    loop
+    navigation={{
+      nextEl: ".swiper-button-next",
+      prevEl: ".swiper-button-prev",
+    }}
+  >
+    {products.map((product) => (
+      <SwiperSlide key={product.id}>
+        <ProductCard product={product} small={cardSmall} />
+      </SwiperSlide>
+    ))}
+  </Swiper>
+
+  {/* Стрелки рядом, а не внутри */}
+  <SwiperNav bordered position="outside" />
+</div>
+
     </div>
   );
 }

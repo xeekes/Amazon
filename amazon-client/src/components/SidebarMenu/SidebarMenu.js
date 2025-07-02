@@ -33,7 +33,8 @@ export default function SidebarMenu({ onClose }) {
     return () => document.removeEventListener("keydown", escHandler);
   }, []);
   const toggleCatalog = () => setCatalogOpen((prev) => !prev);
-
+  console.log(user);
+  
   return (
     <div
       className={`${styles.overlay} ${closing ? styles.closing : ""}`}
@@ -44,7 +45,13 @@ export default function SidebarMenu({ onClose }) {
           {user ? (
             <>
               <div className={styles.userBlock_toprow}>
-                <img src={avatar} alt="avatar" className={styles.avatar} />
+                <img
+                  src={user.avatar || avatar}
+                  alt="avatar"
+                  className={styles.avatar}
+                />
+
+
                 <div className={styles.closeButton} onClick={handleClose}>
                   <Close />
                 </div>

@@ -16,8 +16,10 @@ using System.Threading.Tasks;
             public string Email { get; set; } = null!;
             public string PasswordHash { get; set; } = null!;
             public string Role { get; set; } = "User"; // "User" или "Admin"
+        public string? Avatar { get; set; }
 
 
-        }
+
     }
+}
 
